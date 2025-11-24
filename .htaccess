@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# 1. If the user requests a real file (like a CSS file or image), let them see it.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 2. For EVERYTHING else, secretly send the request to index.php
+RewriteRule ^ index.php [L,QSA]
